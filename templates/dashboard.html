@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="row">
+    <div class="col-12">
+      <h4>Dashboard</h4>
+      <p class="text-muted">Category wise spending</p>
+
+      <div class="card mb-3">
+        <div class="card-body">
+          {% if chart_url %}
+            <img class="img-fluid" src="data:image/png;base64,{{ chart_url }}" alt="chart">
+          {% else %}
+            <p class="mb-0">No data yet — add an expense to see charts.</p>
+          {% endif %}
+        </div>
+      </div>
+
+      <a class="btn btn-outline-secondary" href="{{ url_for('index') }}">Back to Expenses</a>
+    </div>
+  </div>
+{% endblock %}
+

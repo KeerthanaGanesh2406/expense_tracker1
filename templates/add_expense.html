@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="row">
+    <div class="col-md-6">
+      <h4>Add Expense</h4>
+      <form method="POST">
+        <div class="mb-3">
+          <label class="form-label">Category</label>
+          <input name="category" class="form-control" required placeholder="Food / Travel / Bills">
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Description</label>
+          <input name="description" class="form-control" placeholder="e.g., Grocery at XYZ">
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Amount (₹)</label>
+          <input name="amount" class="form-control" type="number" step="0.01" required>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Date</label>
+          <input name="date" class="form-control" type="date">
+        </div>
+        <button class="btn btn-success">Add</button>
+        <a href="{{ url_for('index') }}" class="btn btn-link">Cancel</a>
+      </form>
+    </div>
+  </div>
+{% endblock %}
+
